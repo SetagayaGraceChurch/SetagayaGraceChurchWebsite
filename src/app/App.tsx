@@ -34,6 +34,13 @@ const communityImg = communitySectionImg;
 const sermons = sermonsData;
 const events = eventsData;
 const todayIso = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Tokyo" });
+const offsiteWorshipDates = ["2026-12-13", "2026-12-20"].filter((date) => date >= todayIso);
+const worshipVenueDateLine = offsiteWorshipDates.length === 2
+  ? "12月13日・20日の礼拝は"
+  : offsiteWorshipDates.length === 1
+    ? "12月20日の礼拝は"
+    : "";
+const worshipVenueAddress = "東京都世田谷区代沢2-32-2";
 const ongoingEventItems = events.filter((event) => event.eventType === "ongoing");
 const datedEventItems = events.filter((event) => event.eventType !== "ongoing");
 const compareEventsByDate = (first: { date?: string }, second: { date?: string }) => {
@@ -553,6 +560,19 @@ export function HomePage() {
               <br className="hidden sm:block" />
               日曜日は子どもクラス14:00、礼拝15:00からです。
             </p>
+            {worshipVenueDateLine && (
+              <div className="mb-6 max-w-xl rounded-2xl border border-white/25 bg-[#203126]/70 px-4 py-3 text-sm leading-6 text-white lg:hidden">
+                <p className="font-semibold text-[#fce3ac]">
+                  <span className="block">{worshipVenueDateLine}</span>
+                  <span className="block whitespace-nowrap text-[clamp(12px,3.5vw,14px)]">グレース・ガーデンで行います。</span>
+                </p>
+                <p>{worshipVenueAddress}</p>
+                <div className="mt-3 border-t border-white/25 pt-3">
+                  <p className="font-semibold">その他の日曜日（通常の会場）</p>
+                  <p>東京都世田谷区羽根木1-19-2</p>
+                </div>
+              </div>
+            )}
             <div className="flex flex-wrap gap-3">
               <InternalLink href="/welcome" className={primaryButtonClass}>
                 初めての方へ
@@ -573,8 +593,16 @@ export function HomePage() {
                 <div className="rounded-2xl bg-white/10 p-4">
                   <p className="text-sm text-white/70">礼拝</p>
                   <p className="mt-1 text-xl">15:00 - 16:30</p>
+                  {worshipVenueDateLine && (
+                    <p className="mt-3 border-t border-white/20 pt-3 text-sm leading-6 text-[#fce3ac]">
+                      <span className="block">{worshipVenueDateLine}</span>
+                      <span className="block whitespace-nowrap text-[clamp(12px,3.5vw,14px)]">グレース・ガーデンで行います。</span>
+                      <span className="block">{worshipVenueAddress}</span>
+                    </p>
+                  )}
                 </div>
                 <p className="pt-2 text-sm leading-6 text-white/78">
+                  {worshipVenueDateLine && <>通常の会場<br /></>}
                   世田谷区羽根木1-19-2
                   <br />
                   京王井の頭線 新代田駅から徒歩2分
@@ -632,9 +660,16 @@ export function HomePage() {
                 見学だけでも大丈夫です。
               </p>
               <div className="mb-6 rounded-[28px] border border-[#d7e1cb] bg-white p-6 shadow-[0_18px_50px_rgba(102,128,89,0.08)]">
-                <p className="text-xs uppercase tracking-[0.22em] text-[#7b8b7f]">場所</p>
+                <p className="text-xs uppercase tracking-[0.22em] text-[#7b8b7f]">{worshipVenueDateLine ? "通常の会場" : "場所"}</p>
                 <p className="mt-2 text-xl text-[#203126]">世田谷区羽根木1-19-2</p>
                 <p className="mt-2 text-sm text-[#56645a]">京王井の頭線 新代田駅から徒歩2分</p>
+                {worshipVenueDateLine && (
+                  <p className="mt-4 border-t border-[#d7e1cb] pt-4 text-sm leading-6 text-[#586c46]">
+                    <span className="block">{worshipVenueDateLine}</span>
+                    <span className="block whitespace-nowrap text-[clamp(12px,3.5vw,14px)]">グレース・ガーデンで行います。</span>
+                    <span className="block">{worshipVenueAddress}</span>
+                  </p>
+                )}
               </div>
               <div className="mb-8 space-y-4">
                 <div className="flex items-center gap-4 rounded-[24px] border border-white/80 bg-white p-5 shadow-[0_18px_40px_rgba(99,127,89,0.08)]">
