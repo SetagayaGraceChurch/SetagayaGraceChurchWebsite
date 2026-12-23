@@ -825,8 +825,10 @@ export function HomePage() {
                   <ImageWithFallback src={getEventImage(event)} alt={event.title} className="aspect-[4/3] w-full rounded-[22px] object-contain" />
                 </InternalLink>
                 <div className="p-7 pt-5">
-                  <p className="text-xs uppercase tracking-[0.18em] text-[#7b8b7f]">{event.dateLabel || event.date}</p>
-                  <h3 className="mt-3 text-2xl text-[#203126]">{event.title}</h3>
+                  {event.eventType !== "ongoing" && (event.dateLabel || event.date) ? (
+                    <p className="mb-3 text-xs uppercase tracking-[0.18em] text-[#7b8b7f]">{event.dateLabel || event.date}</p>
+                  ) : null}
+                  <h3 className="text-2xl text-[#203126]">{event.title}</h3>
                   <p className="mt-4 text-sm leading-7 text-[#56645a]">{event.summary || event.description}</p>
                   <div className="mt-6">
                   <InternalLink href={`/events/${event.slug}`} className="inline-flex text-sm font-medium text-[#70825d] hover:underline">
