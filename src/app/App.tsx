@@ -41,6 +41,12 @@ const worshipVenueDateLine = offsiteWorshipDates.length === 2
     ? "12月20日の礼拝は"
     : "";
 const worshipVenueAddress = "東京都世田谷区代沢2-32-2";
+const graceSchoolBreakDates = ["2027-01-03", "2027-01-10"].filter((date) => date >= todayIso);
+const graceSchoolBreakNotice = graceSchoolBreakDates.length === 2
+  ? "1月3日・10日の子どもクラス（グレーススクール）はお休みです。"
+  : graceSchoolBreakDates.length === 1
+    ? "1月10日の子どもクラス（グレーススクール）はお休みです。"
+    : "";
 const ongoingEventItems = events.filter((event) => event.eventType === "ongoing");
 const datedEventItems = events.filter((event) => event.eventType !== "ongoing");
 const compareEventsByDate = (first: { date?: string }, second: { date?: string }) => {
@@ -467,14 +473,11 @@ export const pagePaths: Record<PageKey, string> = {
 };
 
 function GraceSchoolNotice({ dark = false }: { dark?: boolean }) {
-  if (todayIso > churchLunchEvent.date) return null;
+  if (!graceSchoolBreakNotice) return null;
 
   return (
     <div className={`mt-3 border-t pt-3 text-sm leading-6 ${dark ? "border-white/20 text-white" : "border-[#dce4d4] text-[#56645a]"}`}>
-      <p>11月22日（日）のグレーススクール（子どもクラス）はお休みです。</p>
-      <InternalLink href={`/events/${churchLunchEvent.slug}`} className={`mt-1 inline-block font-medium underline underline-offset-4 ${dark ? "text-[#fce3ac] hover:text-white" : "text-[#586c46] hover:text-[#304034]"}`}>
-        12:00–14:00の教会ランチへ →
-      </InternalLink>
+      <p>{graceSchoolBreakNotice}</p>
     </div>
   );
 }
@@ -560,6 +563,11 @@ export function HomePage() {
               <br className="hidden sm:block" />
               日曜日は子どもクラス14:00、礼拝15:00からです。
             </p>
+            {graceSchoolBreakNotice && (
+              <p className="mb-6 max-w-xl rounded-2xl border border-white/25 bg-[#203126]/70 px-4 py-3 text-sm leading-6 text-white lg:hidden">
+                {graceSchoolBreakNotice}
+              </p>
+            )}
             {worshipVenueDateLine && (
               <div className="mb-6 max-w-xl rounded-2xl border border-white/25 bg-[#203126]/70 px-4 py-3 text-sm leading-6 text-white lg:hidden">
                 <p className="font-semibold text-[#fce3ac]">
